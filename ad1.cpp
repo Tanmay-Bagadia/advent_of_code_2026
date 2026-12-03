@@ -27,9 +27,10 @@ int main()
     }
 
     std::vector<std::pair<int, int>> v(f.begin(), f.end());
+    // std::sort(v.begin(), v.end(), [](const std::pair<int, int> &a, const std::pair<int, int> &b)
+    //           { return a.second > b.second; });
     std::sort(v.begin(), v.end(), [](const std::pair<int, int> &a, const std::pair<int, int> &b)
-              { return a.second > b.second; });
-
+              { return a.second < b.second; });
     int ans = v[0].first * v[1].first * v[2].first;
     std::cout << "Answer: " << ans << "\n";
     file.close();
